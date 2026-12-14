@@ -229,25 +229,37 @@ h2::after{content:"";display:block;width:90px;height:4px;background:var(--or);ma
 
 /* ───── PRICING ───── */
 #pricing{max-width:1200px;padding:96px 5vw}
-.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:40px}
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px;align-items:stretch}
 .price-card{
+  display:flex;flex-direction:column;text-align:left;
   background:var(--panel);border:1px solid var(--line);border-radius:20px;
-  padding:34px 28px;position:relative;transition:.28s;
+  padding:34px 28px 30px;position:relative;transition:.28s;
 }
 .price-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
-.price-card.featured{border-color:var(--or);background:linear-gradient(160deg,#1f1200,#121212)}
+.price-card.featured{border:1.5px solid var(--or);background:linear-gradient(160deg,#1f1200,#121212)}
 .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--or);color:#000;font-size:11px;font-weight:800;padding:4px 16px;border-radius:999px;letter-spacing:.08em;white-space:nowrap}
-.price-name{font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:.12em}
-.price-amount{font-size:clamp(32px,5vw,46px);font-weight:800;color:#fff;margin:10px 0 4px}
-.price-amount span{font-size:16px;font-weight:400;color:var(--mut)}
-.price-desc{font-size:13px;color:var(--mut);margin-bottom:20px}
-.price-features{list-style:none;margin-bottom:28px}
-.price-features li{font-size:14px;color:#ccc;padding:7px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.price-name{font-size:14px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.12em;text-align:left}
+.price-amount{font-size:clamp(32px,3.6vw,46px);font-weight:800;color:#fff;margin:10px 0 6px;line-height:1.1;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;text-align:left}
+.price-amount span{font-size:15px;font-weight:400;color:var(--mut)}
+.price-desc{font-size:13.5px;color:#ccc;margin-bottom:24px;line-height:1.5;text-align:left}
+.price-features{list-style:none;margin-bottom:28px;flex:1}
+.price-features li{font-size:14px;color:#dcdcdc;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:flex-start;gap:10px;line-height:1.45;text-align:left}
+.price-features li:last-child{border-bottom:none}
 .price-features li::before{content:"✓";color:var(--or);font-weight:700;flex-shrink:0}
-.price-btn{display:block;text-align:center;padding:13px;border-radius:999px;border:1px solid var(--or);font-weight:600;font-size:14px;transition:.25s;cursor:pointer}
+.price-btn{display:block;width:100%;margin-top:auto;text-align:center;padding:13px 20px;border-radius:999px;border:1.5px solid var(--or);color:#fff;background:transparent;font-weight:600;font-size:14px;transition:.25s;cursor:pointer}
 .price-btn:hover{background:var(--or);color:#000;box-shadow:0 0 24px rgba(255,106,0,.5)}
-.price-card.featured .price-btn{background:var(--or);color:#000}
+.price-card.featured .price-btn{background:var(--or);color:#000;font-weight:700}
 .price-card.featured .price-btn:hover{box-shadow:0 0 32px rgba(255,106,0,.6)}
+@media(max-width:980px){
+  .price-grid{gap:18px}
+  .price-card{padding:28px 20px 24px}
+  .price-amount{font-size:clamp(26px,3.4vw,40px)}
+}
+@media(max-width:760px){
+  .price-grid{grid-template-columns:1fr;gap:26px;max-width:520px;margin-inline:auto}
+  .price-card{padding:34px 26px 30px}
+  .price-amount{font-size:clamp(34px,8vw,44px)}
+}
 
 /* ───── CONTACT ───── */
 #contact{text-align:center;max-width:1200px;padding:96px 5vw}
@@ -482,7 +494,7 @@ footer .copy{margin-top:12px}
         </div>
         <div>
           <div class="info-label">Email</div>
-          <div class="info-value"><a href="mailto:graphicuts@gmail.com">graphicuts@gmail.com</a></div>
+          <div class="info-value"><a href="mailto:graphiccutsz@gmail.com">graphiccutsz@gmail.com</a></div>
         </div>
       </div>
       <div class="info-item">
@@ -616,9 +628,46 @@ var REVIEWS=[
 ];
 
 var PLANS=[
-  {name:"Starter",price:"₹1,500",desc:"Perfect for individuals & freelancers",features:["Logo Design","Digital Visiting Card","1 Social Media Graphic","Basic Brochure Design","3-Day Delivery"],featured:false},
-  {name:"Growth",price:"₹2,999",desc:"Best for small businesses",features:["Everything in Starter","Professional CV Design","Social Media Promotions (1 month)","Infographics (3 designs)","Website Landing Page","7-Day Delivery"],featured:true,badge:"MOST POPULAR"},
-  {name:"Pro",price:"₹6,999",desc:"For serious brands & businesses",features:["Everything in Growth","Full Website Development","AI Video Generation","Ad Video Creation","Pre-Production Works","Logo + Full Brand Identity","Priority Support"],featured:false}
+  {
+    name:"Starter",
+    price:"₹1,999",
+    desc:"Perfect for individuals & freelancers.",
+    features:[
+      "Logo Design",
+      "Social Media Graphics",
+      "AI Video Generation",
+      "Basic Brochure Design"
+    ],
+    featured:false
+  },
+  {
+    name:"Growth",
+    price:"₹9,999",
+    desc:"Best for small businesses.",
+    features:[
+      "Advertisement Video",
+      "Social Media Promotions (1 month)",
+      "Infographics (3 designs)",
+      "Website Landing Page",
+      "7-Day Delivery"
+    ],
+    featured:true,
+    badge:"MOST POPULAR"
+  },
+  {
+    name:"Pro",
+    price:"₹29,999",
+    desc:"For serious brands & businesses.",
+    features:[
+      "Full Website Development",
+      "2D Website Development",
+      "3D Website Development",
+      "Video Production",
+      "Ad Video Creation",
+      "Priority Support"
+    ],
+    featured:false
+  }
 ];
 
 /* ── Build Services ── */
